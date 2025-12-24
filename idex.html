@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Steal a Brainrot - Serveurs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            width: 250px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: #222;
+            margin: 10px;
+            padding: 10px;
+        }
+        a {
+            color: #00ffcc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🧠 Steal a Brainrot</h1>
+    <p>Ajoute un lien de serveur</p>
+
+    <input id="linkInput" type="text" placeholder="Lien du serveur">
+    <button onclick="addLink()">Ajouter</button>
+
+    <ul id="linkList"></ul>
+
+    <script>
+        function addLink() {
+            const input = document.getElementById("linkInput");
+            const link = input.value;
+
+            if (link === "") return;
+
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = link;
+            a.textContent = link;
+            a.target = "_blank";
+
+            li.appendChild(a);
+            document.getElementById("linkList").appendChild(li);
+
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
